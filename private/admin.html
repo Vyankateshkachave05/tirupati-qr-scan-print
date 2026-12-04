@@ -1,4 +1,4 @@
-﻿```html
+```html
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -304,10 +304,11 @@ Manwath · Secure Admin
 <th>Payment</th>
 <th>Print Status</th>
 <th>Date</th>
+<th>Action</th>
 </tr>
 </thead>
 <tbody id="ordersBody">
-<tr><td colspan="6" class="empty">डेटा लोड होत आहे…</td></tr>
+<tr><td colspan="7" class="empty">डेटा लोड होत आहे…</td></tr>
 </tbody>
 </table>
 </div>
@@ -443,7 +444,7 @@ weekday:'long',day:'2-digit',month:'long',year:'numeric'
 
 }catch(e){
 $('ordersBody').innerHTML=
-`<tr><td colspan="6" class="empty">${esc(e.message)}</td></tr>`;
+`<tr><td colspan="7" class="empty">${esc(e.message)}</td></tr>`;
 }finally{
 $('refreshBtn').disabled=false;
 }
@@ -468,10 +469,38 @@ $('ordersBody').innerHTML=rows.length
 <td>${pill(o.paymentStatus)}</td>
 <td>${pill(o.printStatus)}</td>
 <td>${date(o.createdAt)}</td>
+<td>${o.paymentStatus === "paid" && o.printStatus === "failed" ? '<button type="button" data-retry-order="${esc(o.orderId)}" style="background:#ff9638;color:#111;padding:7px 12px;border:0;border-radius:6px;cursor:pointer;font-weight:bold">RETRY PRINT</button>' : '—'}</td>
 </tr>`).join('')
-:'<tr><td colspan="6" class="empty">ऑर्डर सापडली नाही.</td></tr>';
+:'<tr><td colspan="7" class="empty">ऑर्डर सापडली नाही.</td></tr>';
 }
 
+$('ordersBody').addEventListener('click', async (event) => {
+const button = event.target.closest('[data-retry-order]');
+if (!button) return;
+
+const orderId = button.getAttribute('data-retry-order');
+if (!confirm('या Paid ऑर्डरची प्रिंट पुन्हा सुरू करायची आहे का?')) return;
+
+button.disabled = true;
+button.textContent = 'Please wait...';
+
+try {
+const r = await fetch('/api/admin/retry-print', {
+method: 'POST',
+headers: {'Content-Type': 'application/json'},
+body: JSON.stringify({orderId})
+});
+const d = await r.json();
+if (!r.ok) throw Error(d.error || 'Retry failed');
+
+alert(d.message || 'Print queue मध्ये जोडले.');
+await loadData();
+} catch (error) {
+alert(error.message);
+button.disabled = false;
+button.textContent = 'RETRY PRINT';
+}
+});
 function renderJobs(jobs){
 $('jobsList').innerHTML=jobs.length
 ?jobs.map(j=>`

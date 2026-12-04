@@ -1,4 +1,4 @@
-﻿
+
 require("dotenv").config();
 
 const express = require("express");
@@ -657,6 +657,69 @@ app.post("/api/admin/logout", (req, res) => {
 
 app.get("/api/admin/me", requireAdmin, (req, res) => res.json({ authenticated: true }));
 
+app.post("/api/admin/retry-print", requireAdmin, async (req, res) => {
+  try {
+    const orderId = String(req.body?.orderId || "").trim();
+
+    if (!orderId) {
+      return res.status(400).json({ error: "Missing orderId" });
+    }
+
+    const orderRef = db.collection("printOrders").doc(orderId);
+    const orderSnap = await orderRef.get();
+
+    if (!orderSnap.exists) {
+      return res.status(404).json({ error: "Order not found." });
+    }
+
+    const order = orderSnap.data();
+
+    if (order.paymentStatus !== "paid") {
+      return res.status(403).json({ error: "Only paid orders can be printed." });
+    }
+
+    if (order.printStatus !== "failed") {
+      return res.status(409).json({ error: "Only failed orders can be retried." });
+    }
+
+    if (!order.publicId || !order.resourceType || !order.format) {
+      return res.status(400).json({ error: "Print file information is missing." });
+    }
+
+    await db.runTransaction(async (tx) => {
+      const fresh = await tx.get(orderRef);
+
+      if (!fresh.exists || fresh.data().paymentStatus !== "paid" ||
+          fresh.data().printStatus !== "failed") {
+        throw new Error("Order status changed. Refresh dashboard.");
+      }
+
+      tx.set(db.collection("printJobs").doc(orderId), {
+        orderId,
+        publicId: order.publicId,
+        resourceType: order.resourceType,
+        format: order.format,
+        fileName: order.fileName,
+        settings: order.settings,
+        status: "queued",
+        createdAt: admin.firestore.FieldValue.serverTimestamp(),
+        message: "Retry queued by admin"
+      });
+
+      tx.update(orderRef, {
+        printStatus: "queued",
+        printMessage: "Retry queued by admin",
+        updatedAt: admin.firestore.FieldValue.serverTimestamp()
+      });
+    });
+
+    res.json({ ok: true, message: "Order added to print queue." });
+
+  } catch (error) {
+    console.error("Admin retry print error:", error);
+    res.status(500).json({ error: error.message || "Could not retry print." });
+  }
+});
 app.get("/api/admin/data", requireAdmin, async (req, res) => {
   try {
     const ordersRef = db.collection("printOrders");
