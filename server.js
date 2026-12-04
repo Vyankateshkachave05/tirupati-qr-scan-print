@@ -1,4 +1,4 @@
-
+﻿
 require("dotenv").config();
 
 const express = require("express");
@@ -621,16 +621,28 @@ app.post("/api/agent/job-result", async (req, res) => {
 // ------------------------------------------
 app.post("/api/admin/login", async (req, res) => {
   try {
+    const configuredAdminId = process.env.ADMIN_ID || "";
     const configuredPassword = process.env.ADMIN_PASSWORD || "";
-    if (!configuredPassword || !adminSessionSecret()) {
-      return res.status(503).json({ error: "Admin setup incomplete. Set ADMIN_PASSWORD and ADMIN_SESSION_SECRET in .env." });
+
+    if (!configuredAdminId || !configuredPassword || !adminSessionSecret()) {
+      return res.status(503).json({
+        error: "Admin setup incomplete. Set ADMIN_ID, ADMIN_PASSWORD and ADMIN_SESSION_SECRET."
+      });
     }
+
+    const adminId = String(req.body?.adminId || "").trim();
     const password = String(req.body?.password || "");
-    if (!safeEqual(password, configuredPassword)) {
-      return res.status(401).json({ error: "चुकीचा Admin Password." });
+
+    if (!safeEqual(adminId, configuredAdminId) ||
+        !safeEqual(password, configuredPassword)) {
+      return res.status(401).json({
+        error: "चुकीचा Admin ID किंवा Password."
+      });
     }
+
     const secureCookie = process.env.ADMIN_COOKIE_SECURE === "true";
     res.setHeader("Set-Cookie", `${ADMIN_COOKIE}=${encodeURIComponent(createAdminToken())}; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200${secureCookie ? "; Secure" : ""}`);
+
     return res.json({ ok: true });
   } catch (error) {
     console.error("Admin login error:", error.message);
@@ -750,3 +762,5 @@ app.listen(port, () => {
     `Tirupati QR Print server running on ${port}`
   );
 });
+
+
