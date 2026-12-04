@@ -281,7 +281,7 @@ async function uploadFile() {
   const fd = new FormData();
   fd.append("document",f);
 
-  const response = await fetch("/api/upload",{
+  const response = await fetch("https://tirupati-qr-scan-print-2.onrender.com/api/upload",{
     method:"POST",
     body:fd
   });
@@ -356,7 +356,7 @@ async function startPayment() {
       orientation:$("orientation").value
     };
 
-    const response = await fetch("/api/create-order",{
+    const response = await fetch("https://tirupati-qr-scan-print-2.onrender.com/api/create-order",{
       method:"POST",
       headers:{
         "Content-Type":"application/json"

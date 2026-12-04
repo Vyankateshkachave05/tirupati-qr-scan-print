@@ -29,6 +29,28 @@ cloudinary.config({
 
 const app = express();
 
+// CORS: Allow Netlify frontend
+const allowedOrigins = [
+  "https://tirupatiqrseprint.netlify.app"
+];
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+
+  if (allowedOrigins.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  }
+
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(204);
+  }
+
+  next();
+});
+
 // File upload configuration
 const upload = multer({
   storage: multer.memoryStorage(),
