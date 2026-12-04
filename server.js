@@ -1,4 +1,4 @@
-
+﻿
 require("dotenv").config();
 
 const express = require("express");
@@ -747,7 +747,7 @@ app.get("/api/admin/data", requireAdmin, async (req, res) => {
     const orders = recentSnap.docs.map(doc => {
       const d = doc.data();
       return {
-        orderId: d.orderId || doc.id,
+        orderId: doc.id,
         customerName: d.customer?.name || "—",
         mobile: d.customer?.mobile || "—",
         fileName: d.fileName || "—",
