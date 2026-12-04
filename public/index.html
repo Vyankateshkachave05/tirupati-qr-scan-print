@@ -1,0 +1,517 @@
+
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d5da8">
+<title>Tirupati QR Scan & Print</title>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<style>
+:root {
+  --blue:#075da8;
+  --orange:#f28b22;
+  --ink:#172b40;
+  --muted:#607286;
+  --bg:#f3f7fb;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,"Noto Sans Devanagari",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+header {
+  background:linear-gradient(110deg,#075da8,#123c70);
+  color:white;
+  padding:22px 16px;
+}
+.wrap {max-width:900px;margin:auto;padding:16px}
+.brand {font-weight:800;font-size:23px}
+.sub {opacity:.9;margin-top:5px}
+.card {
+  background:white;
+  border-radius:16px;
+  padding:18px;
+  margin:14px 0;
+  box-shadow:0 5px 22px #173b5d12;
+}
+h2 {font-size:18px;margin:0 0 14px;color:var(--blue)}
+label {
+  display:block;
+  font-weight:600;
+  font-size:14px;
+  margin:12px 0 6px;
+}
+input,select,button {font:inherit}
+input,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd6e1;
+  border-radius:10px;
+  background:white;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.muted {color:var(--muted);font-size:13px}
+button {
+  border:0;
+  border-radius:10px;
+  padding:13px 16px;
+  background:var(--blue);
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+  width:100%;
+  margin-top:12px;
+}
+button.secondary {background:#eaf2fa;color:var(--blue)}
+button:disabled {opacity:.5;cursor:not-allowed}
+.price {font-size:25px;font-weight:800;color:var(--blue)}
+.notice {
+  padding:12px;
+  border-radius:10px;
+  background:#fff5e8;
+  color:#80500e;
+  font-size:13px;
+}
+#status {
+  white-space:pre-wrap;
+  font-size:14px;
+  margin-top:12px;
+  line-height:1.6;
+}
+.toolrow {display:flex;gap:8px;flex-wrap:wrap}
+.toolrow button {width:auto;flex:1;min-width:140px}
+textarea {
+  width:100%;
+  min-height:100px;
+  padding:10px;
+  border:1px solid #cbd6e1;
+  border-radius:10px;
+}
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:22px;
+}
+@media(max-width:600px) {
+  .grid {grid-template-columns:1fr}
+  .wrap {padding:12px}
+  .card {padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">🔵 TIRUPATI MULTI SERVICES</div>
+    <div class="sub">QR SCAN & PRINT · मानवत / MANWATH</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="card">
+  <h2>📄 डॉक्युमेंट अपलोड करा / Upload Document</h2>
+
+  <p class="muted">
+    PDF, JPG, PNG किंवा Word फाइल निवडा.
+    Maximum file size: 20 MB.
+  </p>
+
+  <label>ग्राहकाचे नाव / Customer name</label>
+  <input id="customerName" placeholder="तुमचे नाव / Your name">
+
+  <label>मोबाईल नंबर / Mobile number</label>
+  <input id="mobile" inputmode="numeric" maxlength="10"
+  placeholder="10 digit mobile number">
+
+  <label>फाइल निवडा / Choose file</label>
+  <input id="document" type="file"
+  accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx">
+
+  <div id="fileInfo" class="muted"></div>
+</section>
+
+<section class="card">
+  <h2>✨ डॉक्युमेंट टूल्स / Document Tools</h2>
+
+  <div class="toolrow">
+    <button type="button" class="secondary" onclick="mergeHelp()">PDF Merge</button>
+    <button type="button" class="secondary" onclick="splitHelp()">PDF Split</button>
+    <button type="button" class="secondary" onclick="compressHelp()">PDF Compress</button>
+    <button type="button" class="secondary" onclick="runOCR()">OCR Text Scan</button>
+  </div>
+
+  <p class="muted">
+    OCR निवडलेल्या इमेजमधील मजकूर ओळखतो.
+    PDF Merge, Split आणि Compress ही बटणे सध्या माहिती दाखवतात;
+    प्रत्यक्ष PDF प्रक्रिया अद्याप जोडलेली नाही.
+  </p>
+
+  <textarea id="ocrText"
+  placeholder="OCR मधून मिळालेला मजकूर येथे दिसेल..."></textarea>
+</section>
+
+<section class="card">
+  <h2>🖨️ प्रिंट सेटिंग / Print Settings</h2>
+
+  <div class="grid">
+
+    <div>
+      <label>प्रिंट प्रकार / Print type</label>
+      <select id="color">
+        <option value="bw">Black & White</option>
+        <option value="color">Colour</option>
+      </select>
+    </div>
+
+    <div>
+      <label>पेपर / Paper size</label>
+      <select id="paper">
+        <option value="A4">A4</option>
+        <option value="A5">A5</option>
+        <option value="Legal">Legal</option>
+      </select>
+    </div>
+
+    <div>
+      <label>पाने / Pages</label>
+      <input id="pages" type="number" min="1" max="500" value="1">
+    </div>
+
+    <div>
+      <label>प्रती / Copies</label>
+      <input id="copies" type="number" min="1" max="100" value="1">
+    </div>
+
+    <div>
+      <label>Orientation</label>
+      <select id="orientation">
+        <option value="portrait">Portrait</option>
+        <option value="landscape">Landscape</option>
+      </select>
+    </div>
+
+  </div>
+
+  <p class="muted">
+    B/W ₹2 प्रति पान, Colour ₹5 प्रति पान.
+    दर server.js मधील दरांशी जुळले पाहिजेत.
+  </p>
+
+  <div class="price" id="total">₹2.00</div>
+
+  <button type="button" id="payBtn" onclick="startPayment()">
+    Pay & Print / पेमेंट करून प्रिंट करा
+  </button>
+
+  <div id="status" role="status"></div>
+</section>
+
+<div class="notice">
+  पेमेंट यशस्वी झाल्यानंतर Server कडून पडताळणी होईल.
+  त्यानंतरच ऑर्डर दुकानातील प्रिंट सिस्टमकडे पाठवली जाईल.
+</div>
+
+</main>
+
+<footer>
+  © Tirupati Multi Services, Manwath · Secure document processing
+</footer>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+let uploaded = null;
+let paymentInProgress = false;
+
+/* PRICE CALCULATION */
+
+function price() {
+  const pages = Math.max(1,Math.min(500,Number($("pages").value)||1));
+  const copies = Math.max(1,Math.min(100,Number($("copies").value)||1));
+  const rate = $("color").value === "color" ? 5 : 2;
+
+  $("total").textContent = "₹" + (pages * copies * rate).toFixed(2);
+}
+
+["pages","copies","color"].forEach(id => {
+  $(id).addEventListener("input",price);
+});
+
+/* FILE SELECTION */
+
+$("document").addEventListener("change",() => {
+  const f = $("document").files[0];
+
+  $("fileInfo").textContent = f
+    ? `${f.name} · ${(f.size/1024/1024).toFixed(2)} MB`
+    : "";
+
+  uploaded = null;
+});
+
+/* CLOUDINARY UPLOAD THROUGH SERVER */
+
+async function uploadFile() {
+
+  const f = $("document").files[0];
+
+  if (!f) {
+    throw new Error("कृपया डॉक्युमेंट निवडा / Please choose a document.");
+  }
+
+  if (f.size > 20 * 1024 * 1024) {
+    throw new Error("File size must be under 20 MB.");
+  }
+
+  const fd = new FormData();
+  fd.append("document",f);
+
+  const response = await fetch("/api/upload",{
+    method:"POST",
+    body:fd
+  });
+
+  let data;
+
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("Upload server कडून चुकीचा प्रतिसाद मिळाला.");
+  }
+
+  if (!response.ok) {
+    throw new Error(data.error || "Upload failed.");
+  }
+
+  if (!data.orderId || !data.publicId || !data.resourceType) {
+    throw new Error("Upload माहिती अपूर्ण आहे.");
+  }
+
+  uploaded = data;
+  return data;
+}
+
+/* CREATE PAYMENT AND OPEN RAZORPAY */
+
+async function startPayment() {
+
+  const btn = $("payBtn");
+  const status = $("status");
+
+  if (paymentInProgress) return;
+
+  paymentInProgress = true;
+  btn.disabled = true;
+
+  try {
+
+    status.textContent = "डॉक्युमेंट अपलोड होत आहे...";
+
+    const mobile = $("mobile").value.trim();
+    const customerName = $("customerName").value.trim();
+
+    if (!/^[6-9]\d{9}$/.test(mobile)) {
+      throw new Error("योग्य 10 अंकी मोबाईल नंबर टाका.");
+    }
+
+    if (!customerName) {
+      throw new Error("कृपया ग्राहकाचे नाव टाका.");
+    }
+
+    if (!$("document").files[0]) {
+      throw new Error("कृपया डॉक्युमेंट निवडा.");
+    }
+
+    if (typeof Razorpay === "undefined") {
+      throw new Error("Razorpay लोड झाले नाही. इंटरनेट तपासा.");
+    }
+
+    const file = await uploadFile();
+
+    status.textContent = "पेमेंट ऑर्डर तयार होत आहे...";
+
+    const pages = Math.max(1,Math.min(500,Number($("pages").value)||1));
+    const copies = Math.max(1,Math.min(100,Number($("copies").value)||1));
+
+    const settings = {
+      color:$("color").value,
+      paper:$("paper").value,
+      pages:pages,
+      copies:copies,
+      orientation:$("orientation").value
+    };
+
+    const response = await fetch("/api/create-order",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({
+        orderId:file.orderId,
+        publicId:file.publicId,
+        resourceType:file.resourceType,
+        format:file.format,
+        fileName:file.fileName,
+        settings:settings,
+        customer:{
+          name:customerName,
+          mobile:mobile
+        }
+      })
+    });
+
+    let order;
+
+    try {
+      order = await response.json();
+    } catch {
+      throw new Error("Payment server कडून चुकीचा प्रतिसाद मिळाला.");
+    }
+
+    if (!response.ok) {
+      throw new Error(order.error || "Order creation failed.");
+    }
+
+    if (!order.keyId || !order.razorpayOrderId || !order.amount) {
+      throw new Error("Razorpay Order माहिती अपूर्ण आहे.");
+    }
+
+    status.textContent = "Razorpay पेमेंट विंडो उघडत आहे...";
+
+    const options = {
+
+      key:order.keyId,
+      amount:order.amount,
+      currency:order.currency || "INR",
+
+      name:"Tirupati Multi Services",
+      description:"Document Printing Order",
+
+      order_id:order.razorpayOrderId,
+
+      prefill:{
+        name:customerName,
+        contact:mobile
+      },
+
+      theme:{
+        color:"#075da8"
+      },
+
+      handler:function(paymentResponse) {
+
+        status.textContent =
+          "पेमेंट पूर्ण झाले!\n" +
+          "Payment ID: " + paymentResponse.razorpay_payment_id +
+          "\nServer कडून पडताळणी झाल्यानंतर ऑर्डर प्रिंट रांगेत जाईल.";
+
+        paymentInProgress = false;
+        btn.disabled = false;
+      },
+
+      modal:{
+        ondismiss:function() {
+
+          status.textContent =
+            "पेमेंट विंडो बंद झाली. पेमेंट पूर्ण झाले नसल्यास ऑर्डर प्रिंट केली जाणार नाही.";
+
+          paymentInProgress = false;
+          btn.disabled = false;
+        }
+      }
+    };
+
+    const checkout = new Razorpay(options);
+
+    checkout.on("payment.failed",function(event) {
+
+      status.textContent =
+        "पेमेंट अयशस्वी झाले.\n" +
+        (event.error.description || "कृपया पुन्हा प्रयत्न करा.");
+
+      paymentInProgress = false;
+      btn.disabled = false;
+    });
+
+    checkout.open();
+
+  } catch(error) {
+
+    status.textContent = "त्रुटी / Error: " + error.message;
+
+    paymentInProgress = false;
+    btn.disabled = false;
+  }
+}
+
+/* DOCUMENT TOOLS */
+
+function mergeHelp() {
+  alert("PDF Merge सुविधा पुढील आवृत्तीत सक्रिय केली जाईल.");
+}
+
+function splitHelp() {
+  alert("PDF Split सुविधा पुढील आवृत्तीत सक्रिय केली जाईल.");
+}
+
+function compressHelp() {
+  alert("PDF Compress सुविधा पुढील आवृत्तीत सक्रिय केली जाईल.");
+}
+
+/* OCR */
+
+async function runOCR() {
+
+  const f = $("document").files[0];
+
+  if (!f || !f.type.startsWith("image/")) {
+    alert("OCR साठी JPG किंवा PNG इमेज निवडा.");
+    return;
+  }
+
+  $("status").textContent = "OCR सुरू आहे...";
+
+  try {
+
+    const result = await Tesseract.recognize(
+      f,
+      "eng+mar",
+      {
+        logger:m => {
+          if (m.status === "recognizing text") {
+            $("status").textContent =
+              "OCR: " + Math.round(m.progress * 100) + "%";
+          }
+        }
+      }
+    );
+
+    $("ocrText").value = result.data.text;
+    $("status").textContent = "OCR पूर्ण झाले.";
+
+  } catch(error) {
+
+    $("status").textContent = "OCR Error: " + error.message;
+  }
+}
+
+price();
+
+</script>
+</body>
+</html>
