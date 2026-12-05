@@ -243,9 +243,7 @@ app.post("/api/upload", upload.single("document"), async (req, res) => {
       req.file.originalname,
       180
     );
-
-    const result = await cloudinary.uploader.upload_chunked(
-      req.file.path,
+const result = await cloudinary.uploader.upload(      req.file.path,
       {
         folder: "tirupati-qr-print",
         public_id: orderId,
@@ -253,7 +251,6 @@ app.post("/api/upload", upload.single("document"), async (req, res) => {
         type: "authenticated",
         overwrite: false,
         use_filename: false,
-        chunk_size: 6 * 1024 * 1024
       }
     );
 
