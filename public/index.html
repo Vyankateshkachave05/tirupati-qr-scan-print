@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="mr">
 <head>
@@ -88,6 +87,43 @@ button:disabled {opacity:.5;cursor:not-allowed}
   margin-top:12px;
   line-height:1.6;
 }
+.preview-box {
+  margin-top:14px;
+  padding:12px;
+  border:1px solid #d8e2ec;
+  border-radius:12px;
+  background:#f8fbff;
+}
+.preview-box[hidden],#confirmation[hidden] {display:none}
+.preview-frame {
+  width:100%;
+  height:480px;
+  border:1px solid #d8e2ec;
+  border-radius:8px;
+  background:white;
+}
+.preview-image {
+  display:block;
+  max-width:100%;
+  max-height:480px;
+  margin:auto;
+  border-radius:8px;
+  object-fit:contain;
+}
+.confirm-row {
+  padding:10px 0;
+  border-bottom:1px solid #e7edf3;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.confirm-row strong {
+  overflow-wrap:anywhere;
+  text-align:right;
+}
+.status-pending {color:#9a5b00}
+.status-success {color:#167044}
 .toolrow {display:flex;gap:8px;flex-wrap:wrap}
 .toolrow button {width:auto;flex:1;min-width:140px}
 textarea {
@@ -107,6 +143,7 @@ footer {
   .grid {grid-template-columns:1fr}
   .wrap {padding:12px}
   .card {padding:15px}
+  .preview-frame {height:360px}
 }
 </style>
 </head>
@@ -142,38 +179,21 @@ footer {
   accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx">
 
   <div id="fileInfo" class="muted"></div>
-</section>
 
-<section class="card">
-  <h2>✨ डॉक्युमेंट टूल्स / Document Tools</h2>
-
-  <div class="toolrow">
-    <button type="button" class="secondary" onclick="mergeHelp()">PDF Merge</button>
-    <button type="button" class="secondary" onclick="splitHelp()">PDF Split</button>
-    <button type="button" class="secondary" onclick="compressHelp()">PDF Compress</button>
-    <button type="button" class="secondary" onclick="runOCR()">OCR Text Scan</button>
+  <div id="filePreview" class="preview-box" hidden>
+    <strong>📑 File Preview / फाइल पाहा</strong>
+    <div id="previewDetails" class="muted" style="margin:8px 0"></div>
+    <div id="previewContent"></div>
   </div>
-
-  <p class="muted">
-    OCR निवडलेल्या इमेजमधील मजकूर ओळखतो.
-    PDF Merge, Split आणि Compress ही बटणे सध्या माहिती दाखवतात;
-    प्रत्यक्ष PDF प्रक्रिया अद्याप जोडलेली नाही.
-  </p>
-
-  <textarea id="ocrText"
-  placeholder="OCR मधून मिळालेला मजकूर येथे दिसेल..."></textarea>
 </section>
-
 <section class="card">
   <h2>🖨️ प्रिंट सेटिंग / Print Settings</h2>
 
   <div class="grid">
-
     <div>
       <label>प्रिंट प्रकार / Print type</label>
       <select id="color">
         <option value="bw">Black & White</option>
-        <option value="color">Colour</option>
       </select>
     </div>
 
@@ -203,15 +223,14 @@ footer {
         <option value="landscape">Landscape</option>
       </select>
     </div>
-
   </div>
 
   <p class="muted">
-    B/W ₹2 प्रति पान, Colour ₹5 प्रति पान.
+    फक्त Black & White Print उपलब्ध आहे. दर ₹5 प्रति पान.
     दर server.js मधील दरांशी जुळले पाहिजेत.
   </p>
 
-  <div class="price" id="total">₹2.00</div>
+  <div class="price" id="total">₹5.00</div>
 
   <button type="button" id="payBtn" onclick="startPayment()">
     Pay & Print / पेमेंट करून प्रिंट करा
@@ -220,13 +239,71 @@ footer {
   <div id="status" role="status"></div>
 </section>
 
+<section class="card" id="confirmation" hidden aria-live="polite">
+  <h2>✅ Order Confirmation / ऑर्डर पुष्टी</h2>
+
+  <p class="muted">
+    तुमच्या पेमेंटची माहिती मिळाली आहे.
+    Server पडताळणी आणि Print Agent चा प्रतिसाद मिळेपर्यंत
+    खालील स्थिती Pending राहील.
+  </p>
+
+  <div class="confirm-row">
+    <span>Order ID</span>
+    <strong id="confirmOrderId">—</strong>
+  </div>
+
+  <div class="confirm-row">
+    <span>Payment ID</span>
+    <strong id="confirmPaymentId">—</strong>
+  </div>
+
+  <div class="confirm-row">
+    <span>Payment Status</span>
+    <strong id="confirmPaymentStatus" class="status-pending">
+      Verification pending
+    </strong>
+  </div>
+
+  <div class="confirm-row">
+    <span>Print Status</span>
+    <strong id="confirmPrintStatus" class="status-pending">
+      Waiting for server verification
+    </strong>
+  </div>
+
+  <p class="muted" id="confirmNote">
+    ही पावती Razorpay चा प्रतिसाद मिळाल्याची नोंद आहे;
+    प्रत्यक्ष प्रिंट पूर्ण झाल्याची खात्री नाही.
+  </p>
+</section>
+
 <div class="notice">
   पेमेंट यशस्वी झाल्यानंतर Server कडून पडताळणी होईल.
   त्यानंतरच ऑर्डर दुकानातील प्रिंट सिस्टमकडे पाठवली जाईल.
 </div>
 
 </main>
+<!-- ADMIN DASHBOARD LOGIN -->
+<section class="card" style="text-align:center">
+  <h2>🔐 Admin Dashboard</h2>
+  <p class="muted">फक्त अधिकृत Admin साठी</p>
 
+  <a href="https://tirupati-qr-scan-print-2.onrender.com/admin"
+     target="_blank"
+     rel="noopener noreferrer"
+     style="
+       display:inline-block;
+       padding:12px 24px;
+       background:#0b1730;
+       color:#fff;
+       border-radius:10px;
+       text-decoration:none;
+       font-weight:700;
+     ">
+    🔐 ADMIN LOGIN
+  </a>
+</section>
 <footer>
   © Tirupati Multi Services, Manwath · Secure document processing
 </footer>
@@ -237,13 +314,14 @@ const $ = id => document.getElementById(id);
 
 let uploaded = null;
 let paymentInProgress = false;
+let previewUrl = null;
 
 /* PRICE CALCULATION */
 
 function price() {
   const pages = Math.max(1,Math.min(500,Number($("pages").value)||1));
   const copies = Math.max(1,Math.min(100,Number($("copies").value)||1));
-  const rate = $("color").value === "color" ? 5 : 2;
+ const rate = 5;
 
   $("total").textContent = "₹" + (pages * copies * rate).toFixed(2);
 }
@@ -252,16 +330,57 @@ function price() {
   $(id).addEventListener("input",price);
 });
 
-/* FILE SELECTION */
+/* FILE SELECTION AND PREVIEW */
 
 $("document").addEventListener("change",() => {
   const f = $("document").files[0];
+
+  uploaded = null;
 
   $("fileInfo").textContent = f
     ? `${f.name} · ${(f.size/1024/1024).toFixed(2)} MB`
     : "";
 
-  uploaded = null;
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+
+  previewUrl = null;
+  $("previewContent").replaceChildren();
+  $("previewDetails").textContent = "";
+  $("filePreview").hidden = !f;
+
+  if (!f) return;
+
+  previewUrl = URL.createObjectURL(f);
+
+  const type = (f.type || "").toLowerCase();
+
+  if (type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf")) {
+
+    const frame = document.createElement("iframe");
+    frame.className = "preview-frame";
+    frame.title = "PDF preview";
+    frame.src = previewUrl;
+
+    $("previewContent").appendChild(frame);
+    $("previewDetails").textContent =
+      "PDF Preview — पानांची संख्या PDF viewer मध्ये तपासा.";
+
+  } else if (type.startsWith("image/") ||
+             /\.(jpg|jpeg|png|webp)$/i.test(f.name)) {
+
+    const img = document.createElement("img");
+    img.className = "preview-image";
+    img.alt = "Selected document preview";
+    img.src = previewUrl;
+
+    $("previewContent").appendChild(img);
+    $("previewDetails").textContent = "Image Preview";
+
+  } else {
+
+    $("previewDetails").textContent =
+      "या फाइल प्रकारासाठी Browser Preview उपलब्ध नाही. पेमेंटपूर्वी योग्य फाइल निवडल्याची खात्री करा.";
+  }
 });
 
 /* CLOUDINARY UPLOAD THROUGH SERVER */
@@ -281,10 +400,13 @@ async function uploadFile() {
   const fd = new FormData();
   fd.append("document",f);
 
-  const response = await fetch("https://tirupati-qr-scan-print-2.onrender.com/api/upload",{
-    method:"POST",
-    body:fd
-  });
+  const response = await fetch(
+    "https://tirupati-qr-scan-print-2.onrender.com/api/upload",
+    {
+      method:"POST",
+      body:fd
+    }
+  );
 
   let data;
 
@@ -356,24 +478,27 @@ async function startPayment() {
       orientation:$("orientation").value
     };
 
-    const response = await fetch("https://tirupati-qr-scan-print-2.onrender.com/api/create-order",{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json"
-      },
-      body:JSON.stringify({
-        orderId:file.orderId,
-        publicId:file.publicId,
-        resourceType:file.resourceType,
-        format:file.format,
-        fileName:file.fileName,
-        settings:settings,
-        customer:{
-          name:customerName,
-          mobile:mobile
-        }
-      })
-    });
+    const response = await fetch(
+      "https://tirupati-qr-scan-print-2.onrender.com/api/create-order",
+      {
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+          orderId:file.orderId,
+          publicId:file.publicId,
+          resourceType:file.resourceType,
+          format:file.format,
+          fileName:file.fileName,
+          settings:settings,
+          customer:{
+            name:customerName,
+            mobile:mobile
+          }
+        })
+      }
+    );
 
     let order;
 
@@ -415,14 +540,15 @@ async function startPayment() {
 
       handler:function(paymentResponse) {
 
-        status.textContent =
-          "पेमेंट पूर्ण झाले!\n" +
-          "Payment ID: " + paymentResponse.razorpay_payment_id +
-          "\nServer कडून पडताळणी झाल्यानंतर ऑर्डर प्रिंट रांगेत जाईल.";
+  const confirmationUrl =
+    "confirmation.html?orderId=" +
+    encodeURIComponent(order.orderId) +
+    "&paymentId=" +
+    encodeURIComponent(paymentResponse.razorpay_payment_id || "");
 
-        paymentInProgress = false;
-        btn.disabled = false;
-      },
+  window.location.href = confirmationUrl;
+
+},
 
       modal:{
         ondismiss:function() {

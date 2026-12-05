@@ -795,6 +795,41 @@ app.get("/admin", (req, res) => {
 // 6. HEALTH CHECK
 // ------------------------------------------
 
+
+// ------------------------------------------
+// CUSTOMER ORDER STATUS API
+// ------------------------------------------
+
+app.get("/api/order-status/:orderId", async (req, res) => {
+  try {
+    const orderId = String(req.params.orderId || "").trim();
+
+    if (!/^[a-zA-Z0-9-]{10,100}$/.test(orderId)) {
+      return res.status(400).json({ error: "Invalid Order ID" });
+    }
+
+    const doc = await db.collection("printOrders").doc(orderId).get();
+
+    if (!doc.exists) {
+      return res.status(404).json({ error: "Order not found" });
+    }
+
+    const order = doc.data();
+
+    res.json({
+      orderId: order.orderId,
+      paymentStatus: order.paymentStatus || "pending",
+      printStatus: order.printStatus || "pending",
+      amountRupees: order.amountRupees || 0,
+      updatedAt: order.updatedAt?.toDate?.()?.toISOString() || null
+    });
+
+  } catch (error) {
+    console.error("Customer order status error:", error.message);
+    res.status(500).json({ error: "Could not fetch order status." });
+  }
+});
+
 app.get("/api/health", (req, res) => {
   res.json({
     ok: true,
@@ -823,5 +858,6 @@ app.listen(port, () => {
     `Tirupati QR Print server running on ${port}`
   );
 });
+
 
 

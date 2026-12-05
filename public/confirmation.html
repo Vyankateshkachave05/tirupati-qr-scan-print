@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Confirmation - Tirupati</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#eef3f9;font-family:Arial,sans-serif;color:#17243b}
+.card{max-width:520px;margin:35px auto;background:white;padding:25px;border-radius:16px;box-shadow:0 5px 25px #0001}
+h1{text-align:center;color:#075da8;font-size:25px}
+.success{text-align:center;font-size:45px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #e5eaf0}
+.row span{color:#64748b}
+.row strong{text-align:right;overflow-wrap:anywhere}
+.note{background:#fff5e8;padding:13px;border-radius:9px;margin-top:18px;font-size:14px;line-height:1.6}
+button,a{display:block;text-align:center;width:100%;padding:13px;margin-top:15px;border:0;border-radius:9px;background:#075da8;color:white;text-decoration:none;font-weight:bold;cursor:pointer}
+#refresh{background:#ff9638;color:#17243b}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="success">✅</div>
+  <h1>Order Confirmation</h1>
+  <p style="text-align:center">तुमची ऑर्डर प्राप्त झाली आहे.</p>
+
+  <div class="row"><span>Order ID</span><strong id="orderId">Loading...</strong></div>
+  <div class="row"><span>Payment ID</span><strong id="paymentId">—</strong></div>
+  <div class="row"><span>Payment Status</span><strong id="paymentStatus">Checking...</strong></div>
+  <div class="row"><span>Print Status</span><strong id="printStatus">Checking...</strong></div>
+  <div class="row"><span>Amount</span><strong id="amount">—</strong></div>
+
+  <div class="note" id="message">
+    Server कडून ऑर्डरची माहिती तपासली जात आहे. कृपया थोडा वेळ थांबा.
+  </div>
+
+  <button id="refresh" onclick="checkStatus()">Refresh Status</button>
+  <a href="index.html">Back to Home</a>
+</div>
+
+<script>
+const API = "https://tirupati-qr-scan-print-2.onrender.com";
+const params = new URLSearchParams(location.search);
+const orderId = params.get("orderId");
+const paymentId = params.get("paymentId");
+
+document.getElementById("orderId").textContent = orderId || "Not available";
+document.getElementById("paymentId").textContent = paymentId || "—";
+
+async function checkStatus() {
+  const payment = document.getElementById("paymentStatus");
+  const print = document.getElementById("printStatus");
+  const message = document.getElementById("message");
+
+  if (!orderId) {
+    payment.textContent = "Unknown";
+    print.textContent = "Unknown";
+    message.textContent = "Order ID मिळाला नाही. कृपया दुकानाशी संपर्क करा.";
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      API + "/api/order-status/" + encodeURIComponent(orderId),
+      {cache:"no-store"}
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(data.error || "Status unavailable");
+
+    payment.textContent = data.paymentStatus;
+    print.textContent = data.printStatus;
+    document.getElementById("amount").textContent =
+      "₹" + Number(data.amountRupees || 0).toFixed(2);
+
+    if (data.paymentStatus === "paid" && data.printStatus === "completed") {
+      message.textContent = "पेमेंट यशस्वी आणि प्रिंट पूर्ण झाली आहे.";
+    } else if (data.paymentStatus === "paid" && data.printStatus === "failed") {
+      message.textContent = "पेमेंट यशस्वी झाले; पण प्रिंटमध्ये अडचण आली आहे. कृपया दुकानाशी संपर्क करा.";
+    } else if (data.paymentStatus === "paid") {
+      message.textContent = "पेमेंट यशस्वी झाले आहे. प्रिंटची प्रक्रिया सुरू आहे. कृपया थांबा.";
+    } else {
+      message.textContent = "पेमेंटची Server पडताळणी सुरू आहे. कृपया थोड्या वेळाने Refresh करा.";
+    }
+  } catch (error) {
+    message.textContent = "Status मिळवता आला नाही. कृपया Refresh Status दाबा.";
+  }
+}
+
+checkStatus();
+setInterval(checkStatus, 5000);
+</script>
+</body>
+</html>
