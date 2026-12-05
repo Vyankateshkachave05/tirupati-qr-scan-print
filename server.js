@@ -211,9 +211,7 @@ function getPrintAmount(settings) {
     Math.min(500, Number(settings.pages) || 1)
   );
 
-  const color = settings.color === "color";
-
-  const rate = color ? 5 : 2; // ₹ per page
+  const rate = 5; // B&W ₹5 per page
 
   return Math.round(pages * copies * rate * 100);
 }
@@ -337,7 +335,7 @@ app.post("/api/create-order", async (req, res) => {
         ? settings.paper
         : "A4",
 
-      color: settings?.color === "color" ? "color" : "bw",
+      color: "bw",
 
       orientation: settings?.orientation === "landscape"
         ? "landscape"
