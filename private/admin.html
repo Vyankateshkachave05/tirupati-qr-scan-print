@@ -1,4 +1,4 @@
-```html
+﻿```html
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -469,7 +469,7 @@ $('ordersBody').innerHTML=rows.length
 <td>${pill(o.paymentStatus)}</td>
 <td>${pill(o.printStatus)}</td>
 <td>${date(o.createdAt)}</td>
-<td>${o.paymentStatus === "paid" && o.printStatus === "failed" ? '<button type="button" data-retry-order="${esc(o.orderId)}" style="background:#ff9638;color:#111;padding:7px 12px;border:0;border-radius:6px;cursor:pointer;font-weight:bold">RETRY PRINT</button>' : '—'}</td>
+<td>${o.paymentStatus === "paid" && o.printStatus === "failed" ? '<button type="button" data-retry-order="' + esc(o.orderId) + '" style="background:#ff9638;color:#111;padding:7px 12px;border:0;border-radius:6px;cursor:pointer;font-weight:bold">RETRY PRINT</button>' : '—'}</td>
 </tr>`).join('')
 :'<tr><td colspan="7" class="empty">ऑर्डर सापडली नाही.</td></tr>';
 }
