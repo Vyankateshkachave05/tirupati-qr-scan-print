@@ -53,9 +53,16 @@ app.use((req, res, next) => {
 
 // File upload configuration
 const upload = multer({
-  storage: multer.memoryStorage(),
+  storage: multer.diskStorage({
+    destination: (req, file, cb) => {
+      cb(null, require("os").tmpdir());
+    },
+    filename: (req, file, cb) => {
+      cb(null, crypto.randomUUID() + path.extname(file.originalname));
+    }
+  }),
   limits: {
-    fileSize: 20 * 1024 * 1024,
+    fileSize: 100 * 1024 * 1024,
     files: 1
   },
   fileFilter: (req, file, cb) => {
@@ -75,7 +82,6 @@ const upload = multer({
     }
   }
 });
-
 // Razorpay configuration
 const razorpay = new Razorpay({
   key_id: process.env.RAZORPAY_KEY_ID,
@@ -217,10 +223,13 @@ function getPrintAmount(settings) {
 }
 
 // ------------------------------------------
+// ------------------------------------------
 // 1. UPLOAD DOCUMENT TO CLOUDINARY
 // ------------------------------------------
 
 app.post("/api/upload", upload.single("document"), async (req, res) => {
+  const tempFilePath = req.file?.path;
+
   try {
     if (!req.file) {
       return res.status(400).json({
@@ -235,27 +244,18 @@ app.post("/api/upload", upload.single("document"), async (req, res) => {
       180
     );
 
-    const result = await new Promise((resolve, reject) => {
-      const stream = cloudinary.uploader.upload_stream(
-        {
-          folder: "tirupati-qr-print",
-          public_id: orderId,
-          resource_type: "auto",
-          type: "authenticated",
-          overwrite: false,
-          use_filename: false
-        },
-        (error, uploaded) => {
-          if (error) {
-            return reject(error);
-          }
-
-          resolve(uploaded);
-        }
-      );
-
-      stream.end(req.file.buffer);
-    });
+    const result = await cloudinary.uploader.upload_chunked(
+      req.file.path,
+      {
+        folder: "tirupati-qr-print",
+        public_id: orderId,
+        resource_type: "auto",
+        type: "authenticated",
+        overwrite: false,
+        use_filename: false,
+        chunk_size: 6 * 1024 * 1024
+      }
+    );
 
     res.json({
       orderId,
@@ -274,9 +274,19 @@ app.post("/api/upload", upload.single("document"), async (req, res) => {
     res.status(500).json({
       error: "Upload failed. Please try again."
     });
+
+  } finally {
+    if (tempFilePath) {
+      try {
+        await require("fs").promises.unlink(tempFilePath);
+      } catch (cleanupError) {
+        console.error("Temporary file cleanup error:", cleanupError.message);
+      }
+    }
   }
 });
 
+// ------------------------------------------
 // ------------------------------------------
 // 2. CREATE RAZORPAY PAYMENT ORDER
 // ------------------------------------------

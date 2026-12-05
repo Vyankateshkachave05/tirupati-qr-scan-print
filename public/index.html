@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="mr">
 <head>
 <meta charset="utf-8">
@@ -152,53 +152,53 @@ footer {
 
 <header>
   <div class="wrap">
-    <div class="brand">🔵 TIRUPATI MULTI SERVICES</div>
-    <div class="sub">QR SCAN & PRINT · मानवत / MANWATH</div>
+    <div class="brand">ðŸ”µ TIRUPATI MULTI SERVICES</div>
+    <div class="sub">QR SCAN & PRINT Â· à¤®à¤¾à¤¨à¤µà¤¤ / MANWATH</div>
   </div>
 </header>
 
 <main class="wrap">
 
 <section class="card">
-  <h2>📄 डॉक्युमेंट अपलोड करा / Upload Document</h2>
+  <h2>ðŸ“„ à¤¡à¥‰à¤•à¥à¤¯à¥à¤®à¥‡à¤‚à¤Ÿ à¤…à¤ªà¤²à¥‹à¤¡ à¤•à¤°à¤¾ / Upload Document</h2>
 
   <p class="muted">
-    PDF, JPG, PNG किंवा Word फाइल निवडा.
-    Maximum file size: 20 MB.
+    PDF, JPG, PNG à¤•à¤¿à¤‚à¤µà¤¾ Word à¤«à¤¾à¤‡à¤² à¤¨à¤¿à¤µà¤¡à¤¾.
+    Maximum file size: 100 MB.
   </p>
 
-  <label>ग्राहकाचे नाव / Customer name</label>
-  <input id="customerName" placeholder="तुमचे नाव / Your name">
+  <label>à¤—à¥à¤°à¤¾à¤¹à¤•à¤¾à¤šà¥‡ à¤¨à¤¾à¤µ / Customer name</label>
+  <input id="customerName" placeholder="à¤¤à¥à¤®à¤šà¥‡ à¤¨à¤¾à¤µ / Your name">
 
-  <label>मोबाईल नंबर / Mobile number</label>
+  <label>à¤®à¥‹à¤¬à¤¾à¤ˆà¤² à¤¨à¤‚à¤¬à¤° / Mobile number</label>
   <input id="mobile" inputmode="numeric" maxlength="10"
   placeholder="10 digit mobile number">
 
-  <label>फाइल निवडा / Choose file</label>
+  <label>à¤«à¤¾à¤‡à¤² à¤¨à¤¿à¤µà¤¡à¤¾ / Choose file</label>
   <input id="document" type="file"
   accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx">
 
   <div id="fileInfo" class="muted"></div>
 
   <div id="filePreview" class="preview-box" hidden>
-    <strong>📑 File Preview / फाइल पाहा</strong>
+    <strong>ðŸ“‘ File Preview / à¤«à¤¾à¤‡à¤² à¤ªà¤¾à¤¹à¤¾</strong>
     <div id="previewDetails" class="muted" style="margin:8px 0"></div>
     <div id="previewContent"></div>
   </div>
 </section>
 <section class="card">
-  <h2>🖨️ प्रिंट सेटिंग / Print Settings</h2>
+  <h2>ðŸ–¨ï¸ à¤ªà¥à¤°à¤¿à¤‚à¤Ÿ à¤¸à¥‡à¤Ÿà¤¿à¤‚à¤— / Print Settings</h2>
 
   <div class="grid">
     <div>
-      <label>प्रिंट प्रकार / Print type</label>
+      <label>à¤ªà¥à¤°à¤¿à¤‚à¤Ÿ à¤ªà¥à¤°à¤•à¤¾à¤° / Print type</label>
       <select id="color">
         <option value="bw">Black & White</option>
       </select>
     </div>
 
     <div>
-      <label>पेपर / Paper size</label>
+      <label>à¤ªà¥‡à¤ªà¤° / Paper size</label>
       <select id="paper">
         <option value="A4">A4</option>
         <option value="A5">A5</option>
@@ -207,12 +207,12 @@ footer {
     </div>
 
     <div>
-      <label>पाने / Pages</label>
+      <label>à¤ªà¤¾à¤¨à¥‡ / Pages</label>
       <input id="pages" type="number" min="1" max="500" value="1">
     </div>
 
     <div>
-      <label>प्रती / Copies</label>
+      <label>à¤ªà¥à¤°à¤¤à¥€ / Copies</label>
       <input id="copies" type="number" min="1" max="100" value="1">
     </div>
 
@@ -226,36 +226,36 @@ footer {
   </div>
 
   <p class="muted">
-    फक्त Black & White Print उपलब्ध आहे. दर ₹5 प्रति पान.
-    दर server.js मधील दरांशी जुळले पाहिजेत.
+    à¤«à¤•à¥à¤¤ Black & White Print à¤‰à¤ªà¤²à¤¬à¥à¤§ à¤†à¤¹à¥‡. à¤¦à¤° â‚¹5 à¤ªà¥à¤°à¤¤à¤¿ à¤ªà¤¾à¤¨.
+    à¤¦à¤° server.js à¤®à¤§à¥€à¤² à¤¦à¤°à¤¾à¤‚à¤¶à¥€ à¤œà¥à¤³à¤²à¥‡ à¤ªà¤¾à¤¹à¤¿à¤œà¥‡à¤¤.
   </p>
 
-  <div class="price" id="total">₹5.00</div>
+  <div class="price" id="total">â‚¹5.00</div>
 
   <button type="button" id="payBtn" onclick="startPayment()">
-    Pay & Print / पेमेंट करून प्रिंट करा
+    Pay & Print / à¤ªà¥‡à¤®à¥‡à¤‚à¤Ÿ à¤•à¤°à¥‚à¤¨ à¤ªà¥à¤°à¤¿à¤‚à¤Ÿ à¤•à¤°à¤¾
   </button>
 
   <div id="status" role="status"></div>
 </section>
 
 <section class="card" id="confirmation" hidden aria-live="polite">
-  <h2>✅ Order Confirmation / ऑर्डर पुष्टी</h2>
+  <h2>âœ… Order Confirmation / à¤‘à¤°à¥à¤¡à¤° à¤ªà¥à¤·à¥à¤Ÿà¥€</h2>
 
   <p class="muted">
-    तुमच्या पेमेंटची माहिती मिळाली आहे.
-    Server पडताळणी आणि Print Agent चा प्रतिसाद मिळेपर्यंत
-    खालील स्थिती Pending राहील.
+    à¤¤à¥à¤®à¤šà¥à¤¯à¤¾ à¤ªà¥‡à¤®à¥‡à¤‚à¤Ÿà¤šà¥€ à¤®à¤¾à¤¹à¤¿à¤¤à¥€ à¤®à¤¿à¤³à¤¾à¤²à¥€ à¤†à¤¹à¥‡.
+    Server à¤ªà¤¡à¤¤à¤¾à¤³à¤£à¥€ à¤†à¤£à¤¿ Print Agent à¤šà¤¾ à¤ªà¥à¤°à¤¤à¤¿à¤¸à¤¾à¤¦ à¤®à¤¿à¤³à¥‡à¤ªà¤°à¥à¤¯à¤‚à¤¤
+    à¤–à¤¾à¤²à¥€à¤² à¤¸à¥à¤¥à¤¿à¤¤à¥€ Pending à¤°à¤¾à¤¹à¥€à¤².
   </p>
 
   <div class="confirm-row">
     <span>Order ID</span>
-    <strong id="confirmOrderId">—</strong>
+    <strong id="confirmOrderId">â€”</strong>
   </div>
 
   <div class="confirm-row">
     <span>Payment ID</span>
-    <strong id="confirmPaymentId">—</strong>
+    <strong id="confirmPaymentId">â€”</strong>
   </div>
 
   <div class="confirm-row">
@@ -273,21 +273,21 @@ footer {
   </div>
 
   <p class="muted" id="confirmNote">
-    ही पावती Razorpay चा प्रतिसाद मिळाल्याची नोंद आहे;
-    प्रत्यक्ष प्रिंट पूर्ण झाल्याची खात्री नाही.
+    à¤¹à¥€ à¤ªà¤¾à¤µà¤¤à¥€ Razorpay à¤šà¤¾ à¤ªà¥à¤°à¤¤à¤¿à¤¸à¤¾à¤¦ à¤®à¤¿à¤³à¤¾à¤²à¥à¤¯à¤¾à¤šà¥€ à¤¨à¥‹à¤‚à¤¦ à¤†à¤¹à¥‡;
+    à¤ªà¥à¤°à¤¤à¥à¤¯à¤•à¥à¤· à¤ªà¥à¤°à¤¿à¤‚à¤Ÿ à¤ªà¥‚à¤°à¥à¤£ à¤à¤¾à¤²à¥à¤¯à¤¾à¤šà¥€ à¤–à¤¾à¤¤à¥à¤°à¥€ à¤¨à¤¾à¤¹à¥€.
   </p>
 </section>
 
 <div class="notice">
-  पेमेंट यशस्वी झाल्यानंतर Server कडून पडताळणी होईल.
-  त्यानंतरच ऑर्डर दुकानातील प्रिंट सिस्टमकडे पाठवली जाईल.
+  à¤ªà¥‡à¤®à¥‡à¤‚à¤Ÿ à¤¯à¤¶à¤¸à¥à¤µà¥€ à¤à¤¾à¤²à¥à¤¯à¤¾à¤¨à¤‚à¤¤à¤° Server à¤•à¤¡à¥‚à¤¨ à¤ªà¤¡à¤¤à¤¾à¤³à¤£à¥€ à¤¹à¥‹à¤ˆà¤².
+  à¤¤à¥à¤¯à¤¾à¤¨à¤‚à¤¤à¤°à¤š à¤‘à¤°à¥à¤¡à¤° à¤¦à¥à¤•à¤¾à¤¨à¤¾à¤¤à¥€à¤² à¤ªà¥à¤°à¤¿à¤‚à¤Ÿ à¤¸à¤¿à¤¸à¥à¤Ÿà¤®à¤•à¤¡à¥‡ à¤ªà¤¾à¤ à¤µà¤²à¥€ à¤œà¤¾à¤ˆà¤².
 </div>
 
 </main>
 <!-- ADMIN DASHBOARD LOGIN -->
 <section class="card" style="text-align:center">
-  <h2>🔐 Admin Dashboard</h2>
-  <p class="muted">फक्त अधिकृत Admin साठी</p>
+  <h2>ðŸ” Admin Dashboard</h2>
+  <p class="muted">à¤«à¤•à¥à¤¤ à¤…à¤§à¤¿à¤•à¥ƒà¤¤ Admin à¤¸à¤¾à¤ à¥€</p>
 
   <a href="https://tirupati-qr-scan-print-2.onrender.com/admin"
      target="_blank"
@@ -301,11 +301,11 @@ footer {
        text-decoration:none;
        font-weight:700;
      ">
-    🔐 ADMIN LOGIN
+    ðŸ” ADMIN LOGIN
   </a>
 </section>
 <footer>
-  © Tirupati Multi Services, Manwath · Secure document processing
+  Â© Tirupati Multi Services, Manwath Â· Secure document processing
 </footer>
 
 <script>
@@ -323,7 +323,7 @@ function price() {
   const copies = Math.max(1,Math.min(100,Number($("copies").value)||1));
  const rate = 5;
 
-  $("total").textContent = "₹" + (pages * copies * rate).toFixed(2);
+  $("total").textContent = "â‚¹" + (pages * copies * rate).toFixed(2);
 }
 
 ["pages","copies","color"].forEach(id => {
@@ -338,7 +338,7 @@ $("document").addEventListener("change",() => {
   uploaded = null;
 
   $("fileInfo").textContent = f
-    ? `${f.name} · ${(f.size/1024/1024).toFixed(2)} MB`
+    ? `${f.name} Â· ${(f.size/1024/1024).toFixed(2)} MB`
     : "";
 
   if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -363,7 +363,7 @@ $("document").addEventListener("change",() => {
 
     $("previewContent").appendChild(frame);
     $("previewDetails").textContent =
-      "PDF Preview — पानांची संख्या PDF viewer मध्ये तपासा.";
+      "PDF Preview â€” à¤ªà¤¾à¤¨à¤¾à¤‚à¤šà¥€ à¤¸à¤‚à¤–à¥à¤¯à¤¾ PDF viewer à¤®à¤§à¥à¤¯à¥‡ à¤¤à¤ªà¤¾à¤¸à¤¾.";
 
   } else if (type.startsWith("image/") ||
              /\.(jpg|jpeg|png|webp)$/i.test(f.name)) {
@@ -379,7 +379,7 @@ $("document").addEventListener("change",() => {
   } else {
 
     $("previewDetails").textContent =
-      "या फाइल प्रकारासाठी Browser Preview उपलब्ध नाही. पेमेंटपूर्वी योग्य फाइल निवडल्याची खात्री करा.";
+      "à¤¯à¤¾ à¤«à¤¾à¤‡à¤² à¤ªà¥à¤°à¤•à¤¾à¤°à¤¾à¤¸à¤¾à¤ à¥€ Browser Preview à¤‰à¤ªà¤²à¤¬à¥à¤§ à¤¨à¤¾à¤¹à¥€. à¤ªà¥‡à¤®à¥‡à¤‚à¤Ÿà¤ªà¥‚à¤°à¥à¤µà¥€ à¤¯à¥‹à¤—à¥à¤¯ à¤«à¤¾à¤‡à¤² à¤¨à¤¿à¤µà¤¡à¤²à¥à¤¯à¤¾à¤šà¥€ à¤–à¤¾à¤¤à¥à¤°à¥€ à¤•à¤°à¤¾.";
   }
 });
 
@@ -390,11 +390,11 @@ async function uploadFile() {
   const f = $("document").files[0];
 
   if (!f) {
-    throw new Error("कृपया डॉक्युमेंट निवडा / Please choose a document.");
+    throw new Error("à¤•à¥ƒà¤ªà¤¯à¤¾ à¤¡à¥‰à¤•à¥à¤¯à¥à¤®à¥‡à¤‚à¤Ÿ à¤¨à¤¿à¤µà¤¡à¤¾ / Please choose a document.");
   }
 
-  if (f.size > 20 * 1024 * 1024) {
-    throw new Error("File size must be under 20 MB.");
+  if (f.size > 100 * 1024 * 1024) {
+    throw new Error("File size must be under 100 MB.");
   }
 
   const fd = new FormData();
@@ -413,7 +413,7 @@ async function uploadFile() {
   try {
     data = await response.json();
   } catch {
-    throw new Error("Upload server कडून चुकीचा प्रतिसाद मिळाला.");
+    throw new Error("Upload server à¤•à¤¡à¥‚à¤¨ à¤šà¥à¤•à¥€à¤šà¤¾ à¤ªà¥à¤°à¤¤à¤¿à¤¸à¤¾à¤¦ à¤®à¤¿à¤³à¤¾à¤²à¤¾.");
   }
 
   if (!response.ok) {
@@ -421,7 +421,7 @@ async function uploadFile() {
   }
 
   if (!data.orderId || !data.publicId || !data.resourceType) {
-    throw new Error("Upload माहिती अपूर्ण आहे.");
+    throw new Error("Upload à¤®à¤¾à¤¹à¤¿à¤¤à¥€ à¤…à¤ªà¥‚à¤°à¥à¤£ à¤†à¤¹à¥‡.");
   }
 
   uploaded = data;
@@ -442,30 +442,30 @@ async function startPayment() {
 
   try {
 
-    status.textContent = "डॉक्युमेंट अपलोड होत आहे...";
+    status.textContent = "à¤¡à¥‰à¤•à¥à¤¯à¥à¤®à¥‡à¤‚à¤Ÿ à¤…à¤ªà¤²à¥‹à¤¡ à¤¹à¥‹à¤¤ à¤†à¤¹à¥‡...";
 
     const mobile = $("mobile").value.trim();
     const customerName = $("customerName").value.trim();
 
     if (!/^[6-9]\d{9}$/.test(mobile)) {
-      throw new Error("योग्य 10 अंकी मोबाईल नंबर टाका.");
+      throw new Error("à¤¯à¥‹à¤—à¥à¤¯ 10 à¤…à¤‚à¤•à¥€ à¤®à¥‹à¤¬à¤¾à¤ˆà¤² à¤¨à¤‚à¤¬à¤° à¤Ÿà¤¾à¤•à¤¾.");
     }
 
     if (!customerName) {
-      throw new Error("कृपया ग्राहकाचे नाव टाका.");
+      throw new Error("à¤•à¥ƒà¤ªà¤¯à¤¾ à¤—à¥à¤°à¤¾à¤¹à¤•à¤¾à¤šà¥‡ à¤¨à¤¾à¤µ à¤Ÿà¤¾à¤•à¤¾.");
     }
 
     if (!$("document").files[0]) {
-      throw new Error("कृपया डॉक्युमेंट निवडा.");
+      throw new Error("à¤•à¥ƒà¤ªà¤¯à¤¾ à¤¡à¥‰à¤•à¥à¤¯à¥à¤®à¥‡à¤‚à¤Ÿ à¤¨à¤¿à¤µà¤¡à¤¾.");
     }
 
     if (typeof Razorpay === "undefined") {
-      throw new Error("Razorpay लोड झाले नाही. इंटरनेट तपासा.");
+      throw new Error("Razorpay à¤²à¥‹à¤¡ à¤à¤¾à¤²à¥‡ à¤¨à¤¾à¤¹à¥€. à¤‡à¤‚à¤Ÿà¤°à¤¨à¥‡à¤Ÿ à¤¤à¤ªà¤¾à¤¸à¤¾.");
     }
 
     const file = await uploadFile();
 
-    status.textContent = "पेमेंट ऑर्डर तयार होत आहे...";
+    status.textContent = "à¤ªà¥‡à¤®à¥‡à¤‚à¤Ÿ à¤‘à¤°à¥à¤¡à¤° à¤¤à¤¯à¤¾à¤° à¤¹à¥‹à¤¤ à¤†à¤¹à¥‡...";
 
     const pages = Math.max(1,Math.min(500,Number($("pages").value)||1));
     const copies = Math.max(1,Math.min(100,Number($("copies").value)||1));
@@ -505,7 +505,7 @@ async function startPayment() {
     try {
       order = await response.json();
     } catch {
-      throw new Error("Payment server कडून चुकीचा प्रतिसाद मिळाला.");
+      throw new Error("Payment server à¤•à¤¡à¥‚à¤¨ à¤šà¥à¤•à¥€à¤šà¤¾ à¤ªà¥à¤°à¤¤à¤¿à¤¸à¤¾à¤¦ à¤®à¤¿à¤³à¤¾à¤²à¤¾.");
     }
 
     if (!response.ok) {
@@ -513,10 +513,10 @@ async function startPayment() {
     }
 
     if (!order.keyId || !order.razorpayOrderId || !order.amount) {
-      throw new Error("Razorpay Order माहिती अपूर्ण आहे.");
+      throw new Error("Razorpay Order à¤®à¤¾à¤¹à¤¿à¤¤à¥€ à¤…à¤ªà¥‚à¤°à¥à¤£ à¤†à¤¹à¥‡.");
     }
 
-    status.textContent = "Razorpay पेमेंट विंडो उघडत आहे...";
+    status.textContent = "Razorpay à¤ªà¥‡à¤®à¥‡à¤‚à¤Ÿ à¤µà¤¿à¤‚à¤¡à¥‹ à¤‰à¤˜à¤¡à¤¤ à¤†à¤¹à¥‡...";
 
     const options = {
 
@@ -554,7 +554,7 @@ async function startPayment() {
         ondismiss:function() {
 
           status.textContent =
-            "पेमेंट विंडो बंद झाली. पेमेंट पूर्ण झाले नसल्यास ऑर्डर प्रिंट केली जाणार नाही.";
+            "à¤ªà¥‡à¤®à¥‡à¤‚à¤Ÿ à¤µà¤¿à¤‚à¤¡à¥‹ à¤¬à¤‚à¤¦ à¤à¤¾à¤²à¥€. à¤ªà¥‡à¤®à¥‡à¤‚à¤Ÿ à¤ªà¥‚à¤°à¥à¤£ à¤à¤¾à¤²à¥‡ à¤¨à¤¸à¤²à¥à¤¯à¤¾à¤¸ à¤‘à¤°à¥à¤¡à¤° à¤ªà¥à¤°à¤¿à¤‚à¤Ÿ à¤•à¥‡à¤²à¥€ à¤œà¤¾à¤£à¤¾à¤° à¤¨à¤¾à¤¹à¥€.";
 
           paymentInProgress = false;
           btn.disabled = false;
@@ -567,8 +567,8 @@ async function startPayment() {
     checkout.on("payment.failed",function(event) {
 
       status.textContent =
-        "पेमेंट अयशस्वी झाले.\n" +
-        (event.error.description || "कृपया पुन्हा प्रयत्न करा.");
+        "à¤ªà¥‡à¤®à¥‡à¤‚à¤Ÿ à¤…à¤¯à¤¶à¤¸à¥à¤µà¥€ à¤à¤¾à¤²à¥‡.\n" +
+        (event.error.description || "à¤•à¥ƒà¤ªà¤¯à¤¾ à¤ªà¥à¤¨à¥à¤¹à¤¾ à¤ªà¥à¤°à¤¯à¤¤à¥à¤¨ à¤•à¤°à¤¾.");
 
       paymentInProgress = false;
       btn.disabled = false;
@@ -578,7 +578,7 @@ async function startPayment() {
 
   } catch(error) {
 
-    status.textContent = "त्रुटी / Error: " + error.message;
+    status.textContent = "à¤¤à¥à¤°à¥à¤Ÿà¥€ / Error: " + error.message;
 
     paymentInProgress = false;
     btn.disabled = false;
@@ -588,15 +588,15 @@ async function startPayment() {
 /* DOCUMENT TOOLS */
 
 function mergeHelp() {
-  alert("PDF Merge सुविधा पुढील आवृत्तीत सक्रिय केली जाईल.");
+  alert("PDF Merge à¤¸à¥à¤µà¤¿à¤§à¤¾ à¤ªà¥à¤¢à¥€à¤² à¤†à¤µà¥ƒà¤¤à¥à¤¤à¥€à¤¤ à¤¸à¤•à¥à¤°à¤¿à¤¯ à¤•à¥‡à¤²à¥€ à¤œà¤¾à¤ˆà¤².");
 }
 
 function splitHelp() {
-  alert("PDF Split सुविधा पुढील आवृत्तीत सक्रिय केली जाईल.");
+  alert("PDF Split à¤¸à¥à¤µà¤¿à¤§à¤¾ à¤ªà¥à¤¢à¥€à¤² à¤†à¤µà¥ƒà¤¤à¥à¤¤à¥€à¤¤ à¤¸à¤•à¥à¤°à¤¿à¤¯ à¤•à¥‡à¤²à¥€ à¤œà¤¾à¤ˆà¤².");
 }
 
 function compressHelp() {
-  alert("PDF Compress सुविधा पुढील आवृत्तीत सक्रिय केली जाईल.");
+  alert("PDF Compress à¤¸à¥à¤µà¤¿à¤§à¤¾ à¤ªà¥à¤¢à¥€à¤² à¤†à¤µà¥ƒà¤¤à¥à¤¤à¥€à¤¤ à¤¸à¤•à¥à¤°à¤¿à¤¯ à¤•à¥‡à¤²à¥€ à¤œà¤¾à¤ˆà¤².");
 }
 
 /* OCR */
@@ -606,11 +606,11 @@ async function runOCR() {
   const f = $("document").files[0];
 
   if (!f || !f.type.startsWith("image/")) {
-    alert("OCR साठी JPG किंवा PNG इमेज निवडा.");
+    alert("OCR à¤¸à¤¾à¤ à¥€ JPG à¤•à¤¿à¤‚à¤µà¤¾ PNG à¤‡à¤®à¥‡à¤œ à¤¨à¤¿à¤µà¤¡à¤¾.");
     return;
   }
 
-  $("status").textContent = "OCR सुरू आहे...";
+  $("status").textContent = "OCR à¤¸à¥à¤°à¥‚ à¤†à¤¹à¥‡...";
 
   try {
 
@@ -628,7 +628,7 @@ async function runOCR() {
     );
 
     $("ocrText").value = result.data.text;
-    $("status").textContent = "OCR पूर्ण झाले.";
+    $("status").textContent = "OCR à¤ªà¥‚à¤°à¥à¤£ à¤à¤¾à¤²à¥‡.";
 
   } catch(error) {
 
