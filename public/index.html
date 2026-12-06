@@ -313,6 +313,7 @@ footer {
 const $ = id => document.getElementById(id);
 
 let uploaded = null;
+let uploadedFile = null;
 let paymentInProgress = false;
 let previewUrl = null;
 
@@ -331,11 +332,11 @@ function price() {
 });
 
 /* FILE SELECTION AND PREVIEW */
-
-$("document").addEventListener("change",() => {
+$("document").addEventListener("change", async () => {
   const f = $("document").files[0];
 
   uploaded = null;
+  uploadedFile = null;
   $("pages").readOnly = false;
   $("pages").value = "1";
   price();
@@ -383,8 +384,33 @@ $("document").addEventListener("change",() => {
     $("previewDetails").textContent =
       "या फाइल प्रकारासाठी Browser Preview उपलब्ध नाही. पेमेंटपूर्वी योग्य फाइल निवडल्याची खात्री करा.";
   }
-});
 
+  // AUTOMATIC PDF UPLOAD AND PAGE COUNT
+  if (f && f.name.toLowerCase().endsWith(".pdf")) {
+
+    $("status").textContent =
+      "PDF अपलोड होत आहे... पानांची संख्या तपासत आहे.";
+
+    try {
+      const data = await uploadFile();
+      uploadedFile = f;
+
+      if (!data.isPdf ||
+          !Number.isInteger(data.pages) ||
+          data.pages < 1) {
+        throw new Error("PDF पानांची संख्या मिळाली नाही.");
+      }
+
+      $("status").textContent =
+        "PDF अपलोड पूर्ण. एकूण पाने: " + data.pages;
+
+    } catch (error) {
+      uploaded = null;
+      uploadedFile = null;
+      $("status").textContent = "PDF Error: " + error.message;
+    }
+  }
+});
 /* CLOUDINARY UPLOAD THROUGH SERVER */
 
 async function uploadFile() {
@@ -473,8 +499,11 @@ async function startPayment() {
     if (typeof Razorpay === "undefined") {
       throw new Error("Razorpay लोड झाले नाही. इंटरनेट तपासा.");
     }
+const selectedFile = $("document").files[0];
 
-    const file = await uploadFile();
+const file = (
+  uploaded && uploadedFile === selectedFile
+) ? uploaded : await uploadFile();
 
     status.textContent = "पेमेंट ऑर्डर तयार होत आहे...";
 
