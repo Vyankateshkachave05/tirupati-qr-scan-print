@@ -10,6 +10,7 @@ const rateLimit = require("express-rate-limit");
 const admin = require("firebase-admin");
 const Razorpay = require("razorpay");
 const cloudinary = require("cloudinary").v2;
+const { PDFDocument } = require("pdf-lib");
 
 // Firebase Admin - Firestore only
 if (!admin.apps.length) {
@@ -239,11 +240,43 @@ app.post("/api/upload", upload.single("document"), async (req, res) => {
 
     const orderId = crypto.randomUUID();
 
+   
     const fileName = safeText(
       req.file.originalname,
       180
     );
-const result = await cloudinary.uploader.upload(      req.file.path,
+
+    const isPdf =
+      req.file.mimetype === "application/pdf" ||
+      /\.pdf$/i.test(fileName);
+
+    let actualPages = 1;
+
+    if (isPdf) {
+      try {
+        const pdfBytes = await require("fs").promises.readFile(
+          req.file.path
+        );
+
+        const pdfDoc = await PDFDocument.load(pdfBytes);
+
+        actualPages = pdfDoc.getPageCount();
+
+        if (actualPages < 1 || actualPages > 500) {
+          return res.status(400).json({
+            error: "PDF must contain between 1 and 500 pages."
+          });
+        }
+      } catch (pdfError) {
+        return res.status(400).json({
+          error: "Invalid or password-protected PDF."
+        });
+      }
+    }
+
+    const result = await cloudinary.uploader.upload(
+      req.file.path,
+
       {
         folder: "tirupati-qr-print",
         public_id: orderId,
@@ -253,6 +286,14 @@ const result = await cloudinary.uploader.upload(      req.file.path,
         use_filename: false,
       }
     );
+    await db.collection("printUploads").doc(orderId).set({
+      orderId,
+      publicId: result.public_id,
+      resourceType: result.resource_type,
+      isPdf,
+      pages: actualPages,
+      createdAt: admin.firestore.FieldValue.serverTimestamp()
+    });
 
     res.json({
       orderId,
@@ -262,8 +303,11 @@ const result = await cloudinary.uploader.upload(      req.file.path,
         path.extname(fileName).replace(".", "").toLowerCase(),
       fileName,
       mimeType: req.file.mimetype,
-      size: req.file.size
+      size: req.file.size,
+      isPdf,
+      pages: actualPages
     });
+
 
   } catch (error) {
     console.error("Cloudinary upload error:", error);
@@ -313,6 +357,43 @@ app.post("/api/create-order", async (req, res) => {
     }
 
     // Verify authenticated Cloudinary asset
+
+    // Verify server-recorded upload and PDF page count
+    const uploadSnap = await db.collection("printUploads")
+      .doc(orderId)
+      .get();
+
+    if (!uploadSnap.exists) {
+      return res.status(400).json({
+        error: "Upload not verified. Please upload the document again."
+      });
+    }
+
+    const uploadData = uploadSnap.data();
+
+    if (
+      uploadData.publicId !== publicId ||
+      uploadData.resourceType !== resourceType
+    ) {
+      return res.status(400).json({
+        error: "Uploaded document reference mismatch."
+      });
+    }
+
+    if (
+      uploadData.isPdf &&
+      (
+        !Number.isInteger(uploadData.pages) ||
+        uploadData.pages < 1 ||
+        uploadData.pages > 500
+      )
+    ) {
+      return res.status(400).json({
+        error: "PDF page count is invalid. Please upload again."
+      });
+    }
+
+
     try {
       await cloudinary.api.resource(publicId, {
         resource_type: resourceType,
@@ -333,10 +414,11 @@ app.post("/api/create-order", async (req, res) => {
         Math.min(100, Number(settings?.copies) || 1)
       ),
 
-      pages: Math.max(
-        1,
-        Math.min(500, Number(settings?.pages) || 1)
-      ),
+   
+      pages: uploadData.isPdf
+        ? Math.max(1, Math.min(500, Number(uploadData.pages) || 1))
+        : Math.max(1, Math.min(500, Number(settings?.pages) || 1)),
+
 
       paper: ["A4", "A5", "Legal"].includes(settings?.paper)
         ? settings.paper

@@ -336,7 +336,9 @@ $("document").addEventListener("change",() => {
   const f = $("document").files[0];
 
   uploaded = null;
-
+  $("pages").readOnly = false;
+  $("pages").value = "1";
+  price();
   $("fileInfo").textContent = f
     ? `${f.name} · ${(f.size/1024/1024).toFixed(2)} MB`
     : "";
@@ -424,8 +426,17 @@ async function uploadFile() {
     throw new Error("Upload माहिती अपूर्ण आहे.");
   }
 
-  uploaded = data;
-  return data;
+uploaded = data;
+
+if (data.isPdf && Number.isInteger(data.pages) && data.pages > 0) {
+  $("pages").value = String(data.pages);
+  $("pages").readOnly = true;
+} else {
+  $("pages").readOnly = false;
+}
+
+price();
+return data;
 }
 
 /* CREATE PAYMENT AND OPEN RAZORPAY */
