@@ -1,4 +1,4 @@
-// Run this on the shop Windows PC. Install SumatraPDF and add its folder to PATH,
+﻿// Run this on the shop Windows PC. Install SumatraPDF and add its folder to PATH,
 // or set SUMATRA_EXE below. Keep this process running for automatic printing.
 require("dotenv").config();
 const fs = require("fs");
@@ -56,8 +56,9 @@ function printFile(filePath, settings) {
     const printSettings = [
       `paper=${paper}`,
       settings.color === "bw" ? "monochrome" : "color",
-      settings.orientation === "landscape" ? "landscape" : "portrait",
+           settings.orientation === "landscape" ? "landscape" : "portrait",
       `copies=${Math.max(1, Number(settings.copies) || 1)}`,
+      ...(settings.sides === "duplexlong" ? ["duplexlong"] : []),
       "fit"
     ].join(",");
     opts.push("-print-settings", printSettings, "-silent", filePath);
@@ -96,7 +97,7 @@ async function loop() {
       });
       console.error("Print failed:", job.orderId, e.message);
     } finally {
-      setTimeout(() => { try { fs.unlinkSync(localFile); } catch (_) {} }, 60000);
+            setTimeout(() => { try { fs.unlinkSync(localFile); } catch (_) {} }, 60000);
     }
   } catch (e) {
     console.error("Agent error:", e.message);
@@ -105,3 +106,4 @@ async function loop() {
 console.log("Tirupati Print Agent started. Printer:", PRINTER_NAME || "Windows default");
 setInterval(loop, 5000);
 loop();
+

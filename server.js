@@ -426,7 +426,11 @@ app.post("/api/create-order", async (req, res) => {
 
       color: "bw",
 
-      orientation: settings?.orientation === "landscape"
+      sides: settings?.sides === "duplexlong"
+        ? "duplexlong"
+        : "simplex",
+
+            orientation: settings?.orientation === "landscape"
         ? "landscape"
         : "portrait"
     };

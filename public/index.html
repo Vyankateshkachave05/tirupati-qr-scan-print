@@ -190,15 +190,23 @@ footer {
   <h2>🖨️ प्रिंट सेटिंग / Print Settings</h2>
 
   <div class="grid">
-    <div>
-      <label>प्रिंट प्रकार / Print type</label>
-      <select id="color">
-        <option value="bw">Black & White</option>
-      </select>
-    </div>
+  <div>
+    <label>प्रिंट प्रकार / Print type</label>
+    <select id="color">
+      <option value="bw">Black & White</option>
+    </select>
+  </div>
 
-    <div>
-      <label>पेपर / Paper size</label>
+  <div>
+    <label>Print Sides / प्रिंट बाजू</label>
+    <select id="sides">
+      <option value="simplex">1 Side</option>
+      <option value="duplexlong">2 Side (Both Side)</option>
+    </select>
+  </div>
+
+  <div>
+    <label>पेपर / Paper size</label>
       <select id="paper">
         <option value="A4">A4</option>
         <option value="A5">A5</option>
@@ -513,6 +521,7 @@ const file = (
     const settings = {
       color:$("color").value,
       paper:$("paper").value,
+sides:$("sides").value,
       pages:pages,
       copies:copies,
       orientation:$("orientation").value
