@@ -207,6 +207,7 @@ function toIso(value) {
   return null;
 }
 
+
 function getPrintAmount(settings) {
   const copies = Math.max(
     1,
@@ -218,10 +219,17 @@ function getPrintAmount(settings) {
     Math.min(500, Number(settings.pages) || 1)
   );
 
-  const rate = 5; // B&W ₹5 per page
+  const sides = settings.sides === "duplexlong" ? "duplexlong" : "simplex";
 
-  return Math.round(pages * copies * rate * 100);
+  const billableSheets = sides === "duplexlong"
+    ? Math.ceil(pages / 2)
+    : pages;
+
+  const rate = 5; // ₹5 per physical sheet
+
+  return Math.round(billableSheets * copies * rate * 100);
 }
+
 
 // ------------------------------------------
 // ------------------------------------------
