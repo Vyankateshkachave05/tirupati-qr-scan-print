@@ -10,141 +10,156 @@
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
 <style>
-:root {
-  --blue:#075da8;
-  --orange:#f28b22;
-  --ink:#172b40;
-  --muted:#607286;
-  --bg:#f3f7fb;
+
+:root{
+ --bg:#f4f7fb;--bg2:#ffffff;--panel:#ffffff;--panel2:#f8fbff;
+ --line:#e3eaf2;--ink:#172b40;--muted:#65788d;--blue:#176bd1;
+ --blue2:#398df0;--gold:#e99a35;--green:#168451;--shadow:0 18px 48px rgba(21,54,88,.09);
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,"Noto Sans Devanagari",sans-serif;
-  background:var(--bg);
-  color:var(--ink);
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 84% -10%,#dcecff 0,transparent 38%),linear-gradient(180deg,#f7faff,#f2f6fb 55%,#f7faff);color:var(--ink);font-family:Inter,Arial,"Noto Sans Devanagari",sans-serif;min-height:100vh}
+header{background:#ffffffeb;border-bottom:1px solid #e4ebf3;backdrop-filter:blur(16px);color:var(--ink);padding:0 16px;position:relative;z-index:2;box-shadow:0 4px 20px #1c41600a}
+.wrap{max-width:1080px;margin:auto;padding:16px;position:relative}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:17px;padding-bottom:17px}
+.brand{font-size:18px;font-weight:900;letter-spacing:1.2px;display:flex;align-items:center;gap:11px;color:#102b49}
+.brand-mark{height:40px;width:40px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#267fe8,#104b96);box-shadow:0 8px 25px #1675e626;font-size:20px;color:white}
+.sub{color:#73869b;font-size:11px;letter-spacing:1.7px;margin-top:4px}
+.header-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #d7e7f7;background:#f1f7ff;padding:9px 13px;border-radius:999px;color:#315675;font-size:12px;font-weight:700;white-space:nowrap}
+.header-pill i{width:7px;height:7px;border-radius:50%;background:#25a66b;box-shadow:0 0 12px #45c58a;display:inline-block}
+main.wrap{padding-top:26px;padding-bottom:30px}
+.hero{position:relative;overflow:hidden;border:1px solid #d8e7f7;border-radius:27px;background:linear-gradient(115deg,#f0f7ff 0%,#ffffff 54%,#eaf4ff 100%);padding:38px 38px 32px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;margin-bottom:22px}
+.hero:before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;right:-100px;top:-220px;background:#277bd214;box-shadow:0 0 0 45px #277bd20a,0 0 0 90px #277bd208}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2.2px;color:#2678c9;font-weight:800;margin-bottom:14px}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-1.7px;margin:0 0 15px;font-weight:900;color:#102b49}
+.hero h1 span{color:#df8a28}
+.hero p{color:#5c7188;line-height:1.75;font-size:14px;max-width:540px;margin:0}
+.hero-art{min-height:180px;display:grid;place-items:center;position:relative}
+.printer-orbit{height:170px;width:210px;border-radius:36px;border:1px solid #d4e5f6;background:linear-gradient(145deg,#ffffff,#eaf4ff);display:grid;place-items:center;position:relative;box-shadow:inset 0 1px #fff,0 20px 50px #23517d16}
+.printer-orbit:before,.printer-orbit:after{content:"";position:absolute;border:1px solid #5b9bdf35;border-radius:50%;width:245px;height:110px;transform:rotate(-25deg)}
+.printer-orbit:after{transform:rotate(35deg);width:225px;height:145px}
+.printer-icon{font-size:82px;filter:drop-shadow(0 14px 18px #345b7d35);z-index:1}
+.hero-tag{position:absolute;bottom:4px;right:0;border:1px solid #d6e5f4;background:#fff;color:#35658f;padding:9px 13px;border-radius:12px;font-size:11px;font-weight:800;letter-spacing:.7px;box-shadow:0 7px 18px #234d7210}
+.hero-steps{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.hero-steps span{font-size:11px;color:#45617d;border:1px solid #dce8f4;background:#ffffffb8;border-radius:999px;padding:8px 11px}
+.hero-steps b{color:#df8a28;margin-right:5px}
+.card{background:linear-gradient(145deg,#ffffff,#fcfdff);border:1px solid #e2eaf3;border-radius:21px;padding:23px;margin:16px 0;box-shadow:var(--shadow)}
+h2{font-size:17px;letter-spacing:.1px;margin:0 0 17px;color:#132d49;display:flex;align-items:center;gap:10px}
+h2 .step-icon{height:31px;width:31px;border-radius:10px;display:grid;place-items:center;background:#eaf3ff;color:#2678cb;font-size:15px}
+h2:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#d9e4ef,transparent);margin-left:4px}
+label{display:block;font-weight:700;font-size:12px;margin:14px 0 7px;color:#40566e;letter-spacing:.2px}
+input,select,button,textarea{font:inherit}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid #d8e2ed;border-radius:12px;background:#fbfdff;color:#172b40;outline:none;transition:border .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#96a6b7}
+input:focus,select:focus,textarea:focus{border-color:#4a9cff;box-shadow:0 0 0 3px #2785d91c}
+input[type=file]{padding:16px;background:#f7fbff;border:1px dashed #9bbddd;cursor:pointer;color:#526b84}
+input[type=file]::file-selector-button{border:0;border-radius:8px;padding:9px 12px;margin-right:12px;background:#e3effc;color:#155b9f;font-weight:700;cursor:pointer}
+select option{background:#fff;color:#172b40}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.muted{color:var(--muted);font-size:12px;line-height:1.7}
+button{border:1px solid #2878d4;border-radius:12px;padding:15px 18px;background:linear-gradient(105deg,#176bd1,#398df0);color:#fff;font-weight:800;cursor:pointer;width:100%;margin-top:13px;box-shadow:0 10px 25px #1269cb26;transition:transform .18s,filter .18s}
+button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+button.secondary{background:#edf5ff;color:#1763ad;border-color:#d4e5f7;box-shadow:none}
+.price{font-size:34px;font-weight:900;color:#176bd1;padding:10px 0 2px;letter-spacing:-.8px}
+.notice{padding:14px 16px;border-radius:14px;background:#fff7eb;border:1px solid #f5dfbd;color:#80551d;font-size:12px;line-height:1.7;margin:16px 0}
+#status{white-space:pre-wrap;font-size:13px;margin-top:13px;line-height:1.7;color:#225b91}
+.preview-box{margin-top:15px;padding:14px;border:1px solid #dce7f2;border-radius:14px;background:#f8fbff}
+.preview-box[hidden],#confirmation[hidden]{display:none}
+.preview-frame{width:100%;height:480px;border:1px solid #d8e2ec;border-radius:10px;background:#fff}
+.preview-image{display:block;max-width:100%;max-height:480px;margin:auto;border-radius:10px;object-fit:contain}
+.confirm-row{padding:12px 0;border-bottom:1px solid #e8eef5;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#63778c}
+.confirm-row strong{overflow-wrap:anywhere;text-align:right;color:#193b5d}
+.status-pending{color:#a56b17!important}.status-success{color:#168451!important}
+.toolrow{display:flex;gap:8px;flex-wrap:wrap}.toolrow button{width:auto;flex:1;min-width:140px}
+textarea{min-height:100px}
+#confirmation{border-color:#c8e7d7;background:linear-gradient(145deg,#f2fff8,#ffffff)}
+#payBtn{font-size:14px;min-height:53px;letter-spacing:.2px}
+#payBtn:before{content:"🔒 ";font-size:13px}
+#fileInfo{margin-top:8px}
+a{transition:filter .2s}
+.admin-card{text-align:center;border:1px solid #e0e9f3;background:#fff}
+.admin-link{display:inline-block;padding:12px 24px;background:#132f4e;color:#fff;border:1px solid #274d72;border-radius:11px;text-decoration:none;font-weight:800;font-size:12px;letter-spacing:.8px}
+.admin-link:hover{filter:brightness(1.15)}
+footer{border-top:1px solid #e2eaf2;text-align:center;color:#7b8da0;font-size:11px;padding:23px 16px;letter-spacing:.3px;background:#fff9}
+@media(max-width:700px){
+ header .wrap{padding-top:13px;padding-bottom:13px}
+ .brand{font-size:15px;letter-spacing:.7px}.brand-mark{width:36px;height:36px}
+ .header-pill{font-size:10px;padding:8px 10px}
+ main.wrap{padding:16px 12px 25px}
+ .hero{grid-template-columns:1fr;padding:26px 22px 22px;gap:8px;border-radius:21px}
+ .hero h1{font-size:38px}.hero-art{min-height:145px}
+ .printer-orbit{height:130px;width:170px}.printer-icon{font-size:65px}
+ .hero-tag{right:2px;bottom:0}
+ .card{padding:18px 16px;border-radius:17px}
+ .grid{grid-template-columns:1fr}
+ .preview-frame{height:350px}
 }
-header {
-  background:linear-gradient(110deg,#075da8,#123c70);
-  color:white;
-  padding:22px 16px;
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+
+
+
+/* MOBILE-FIRST REFINEMENTS */
+@media (max-width: 700px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  body { font-size:15px; -webkit-text-size-adjust:100%; }
+  header { padding:0; }
+  header .wrap { width:100%; gap:10px; align-items:flex-start; }
+  .brand { font-size:14px; line-height:1.25; gap:8px; }
+  .brand-mark { flex:0 0 36px; }
+  .sub { font-size:9px; letter-spacing:1.2px; }
+  .header-pill { flex:0 0 auto; font-size:9px; padding:7px 9px; }
+  main.wrap { width:100%; max-width:100%; padding:14px 12px 24px; }
+  .hero { width:100%; grid-template-columns:minmax(0,1fr); padding:23px 18px 18px; gap:4px; }
+  .hero h1 { font-size:clamp(31px, 9vw, 39px); line-height:1.08; letter-spacing:-1.1px; }
+  .hero p { font-size:13px; line-height:1.7; }
+  .hero-steps { gap:6px; margin-top:16px; }
+  .hero-steps span { font-size:10px; padding:7px 9px; }
+  .hero-art { min-height:118px; margin-top:8px; }
+  .printer-orbit { height:105px; width:145px; border-radius:25px; }
+  .printer-orbit:before, .printer-orbit:after { max-width:170px; }
+  .printer-icon { font-size:54px; }
+  .hero-tag { right:0; bottom:-2px; font-size:9px; padding:7px 9px; }
+  .card { margin:12px 0; padding:17px 14px; border-radius:16px; }
+  h2 { font-size:15px; line-height:1.45; gap:8px; }
+  h2 .step-icon { flex:0 0 29px; height:29px; width:29px; }
+  label { font-size:12px; margin-top:13px; }
+  input, select, textarea { min-height:48px; padding:12px; font-size:16px; }
+  input[type=file] { min-height:54px; padding:10px; font-size:13px; }
+  input[type=file]::file-selector-button { padding:9px 10px; margin-right:7px; }
+  .grid { grid-template-columns:minmax(0,1fr); gap:4px; }
+  button { min-height:50px; padding:14px 13px; font-size:14px; }
+  #payBtn { min-height:56px; font-size:14px; }
+  .price { font-size:31px; }
+  .muted, .notice { font-size:12px; }
+  .notice { padding:12px 13px; }
+  .preview-box { padding:10px; }
+  .preview-frame { height:min(58vh, 360px); min-height:220px; }
+  .preview-image { max-height:58vh; }
+  .confirm-row { gap:5px; font-size:12px; }
+  .confirm-row strong { max-width:65%; }
+  .toolrow { flex-direction:column; }
+  .toolrow button { width:100%; min-width:0; }
+  footer { padding:18px 12px; line-height:1.6; }
 }
-.wrap {max-width:900px;margin:auto;padding:16px}
-.brand {font-weight:800;font-size:23px}
-.sub {opacity:.9;margin-top:5px}
-.card {
-  background:white;
-  border-radius:16px;
-  padding:18px;
-  margin:14px 0;
-  box-shadow:0 5px 22px #173b5d12;
+
+@media (max-width: 390px) {
+  header .wrap { flex-direction:column; align-items:flex-start; gap:8px; }
+  .header-pill { align-self:flex-start; }
+  .hero { padding:20px 15px 16px; }
+  .hero h1 { font-size:30px; }
+  .hero-steps span { font-size:9px; }
+  .card { padding:15px 12px; }
+  h2 { font-size:14px; }
 }
-h2 {font-size:18px;margin:0 0 14px;color:var(--blue)}
-label {
-  display:block;
-  font-weight:600;
-  font-size:14px;
-  margin:12px 0 6px;
+
+@media (max-width: 340px) {
+  main.wrap { padding-left:9px; padding-right:9px; }
+  .hero h1 { font-size:28px; }
+  .hero-steps { gap:5px; }
+  .hero-steps span { padding:6px 7px; }
 }
-input,select,button {font:inherit}
-input,select {
-  width:100%;
-  padding:12px;
-  border:1px solid #cbd6e1;
-  border-radius:10px;
-  background:white;
-}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-.muted {color:var(--muted);font-size:13px}
-button {
-  border:0;
-  border-radius:10px;
-  padding:13px 16px;
-  background:var(--blue);
-  color:white;
-  font-weight:700;
-  cursor:pointer;
-  width:100%;
-  margin-top:12px;
-}
-button.secondary {background:#eaf2fa;color:var(--blue)}
-button:disabled {opacity:.5;cursor:not-allowed}
-.price {font-size:25px;font-weight:800;color:var(--blue)}
-.notice {
-  padding:12px;
-  border-radius:10px;
-  background:#fff5e8;
-  color:#80500e;
-  font-size:13px;
-}
-#status {
-  white-space:pre-wrap;
-  font-size:14px;
-  margin-top:12px;
-  line-height:1.6;
-}
-.preview-box {
-  margin-top:14px;
-  padding:12px;
-  border:1px solid #d8e2ec;
-  border-radius:12px;
-  background:#f8fbff;
-}
-.preview-box[hidden],#confirmation[hidden] {display:none}
-.preview-frame {
-  width:100%;
-  height:480px;
-  border:1px solid #d8e2ec;
-  border-radius:8px;
-  background:white;
-}
-.preview-image {
-  display:block;
-  max-width:100%;
-  max-height:480px;
-  margin:auto;
-  border-radius:8px;
-  object-fit:contain;
-}
-.confirm-row {
-  padding:10px 0;
-  border-bottom:1px solid #e7edf3;
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-}
-.confirm-row strong {
-  overflow-wrap:anywhere;
-  text-align:right;
-}
-.status-pending {color:#9a5b00}
-.status-success {color:#167044}
-.toolrow {display:flex;gap:8px;flex-wrap:wrap}
-.toolrow button {width:auto;flex:1;min-width:140px}
-textarea {
-  width:100%;
-  min-height:100px;
-  padding:10px;
-  border:1px solid #cbd6e1;
-  border-radius:10px;
-}
-footer {
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  padding:22px;
-}
-@media(max-width:600px) {
-  .grid {grid-template-columns:1fr}
-  .wrap {padding:12px}
-  .card {padding:15px}
-  .preview-frame {height:360px}
-}
+
 </style>
 </head>
 
@@ -152,15 +167,28 @@ footer {
 
 <header>
   <div class="wrap">
-    <div class="brand">🔵 TIRUPATI MULTI SERVICES</div>
-    <div class="sub">QR SCAN & PRINT · मानवत / MANWATH</div>
+    <div>
+      <div class="brand"><span class="brand-mark">🖨️</span><span>TIRUPATI MULTI SERVICES<div class="sub">QR SCAN & PRINT · MANWATH</div></span></div>
+    </div>
+    <div class="header-pill"><i></i> PRINT SERVICE ONLINE</div>
   </div>
 </header>
 
 <main class="wrap">
 
+<section class="hero">
+  <div>
+    <div class="eyebrow">SMART DOCUMENT PRINTING</div>
+    <h1>Scan. Upload.<br><span>Print with ease.</span></h1>
+    <p>तुमचे डॉक्युमेंट मोबाईलवरून अपलोड करा, सुरक्षित पेमेंट करा आणि प्रिंट ऑर्डर थेट Tirupati Multi Services, Manwath येथे पाठवा.</p>
+    <div class="hero-steps"><span><b>01</b> Upload</span><span><b>02</b> Secure Pay</span><span><b>03</b> Print</span></div>
+  </div>
+  <div class="hero-art"><div class="printer-orbit"><div class="printer-icon">🖨️</div></div><div class="hero-tag">FAST · SIMPLE · SECURE</div></div>
+</section>
+
+
 <section class="card">
-  <h2>📄 डॉक्युमेंट अपलोड करा / Upload Document</h2>
+  <h2><span class="step-icon">01</span> डॉक्युमेंट अपलोड करा / Upload Document</h2>
 
   <p class="muted">
     PDF, JPG, PNG किंवा Word फाइल निवडा.
@@ -187,7 +215,7 @@ footer {
   </div>
 </section>
 <section class="card">
-  <h2>🖨️ प्रिंट सेटिंग / Print Settings</h2>
+  <h2><span class="step-icon">02</span> प्रिंट सेटिंग / Print Settings</h2>
 
   <div class="grid">
   <div>
@@ -234,8 +262,8 @@ footer {
   </div>
 
   <p class="muted">
-    फक्त Black & White Print उपलब्ध आहे. दर ₹5 प्रति पान.
-    दर server.js मधील दरांशी जुळले पाहिजेत.
+    फक्त Black & White Print उपलब्ध आहे. 1 Side: ₹5 प्रति पान · 2 Side: ₹5 प्रति कागद.
+    अंतिम दर server.js मधील server-verified दरांशी जुळले पाहिजेत.
   </p>
 
   <div class="price" id="total">₹5.00</div>
@@ -248,7 +276,7 @@ footer {
 </section>
 
 <section class="card" id="confirmation" hidden aria-live="polite">
-  <h2>✅ Order Confirmation / ऑर्डर पुष्टी</h2>
+  <h2><span class="step-icon">03</span> Order Confirmation / ऑर्डर पुष्टी</h2>
 
   <p class="muted">
     तुमच्या पेमेंटची माहिती मिळाली आहे.
@@ -293,23 +321,12 @@ footer {
 
 </main>
 <!-- ADMIN DASHBOARD LOGIN -->
-<section class="card" style="text-align:center">
+<section class="card admin-card">
   <h2>🔐 Admin Dashboard</h2>
   <p class="muted">फक्त अधिकृत Admin साठी</p>
 
-  <a href="https://tirupati-qr-scan-print-2.onrender.com/admin"
-     target="_blank"
-     rel="noopener noreferrer"
-     style="
-       display:inline-block;
-       padding:12px 24px;
-       background:#0b1730;
-       color:#fff;
-       border-radius:10px;
-       text-decoration:none;
-       font-weight:700;
-     ">
-    🔐 ADMIN LOGIN
+  <a href="https://tirupati-qr-scan-print-2.onrender.com/admin" target="_blank" rel="noopener noreferrer" class="admin-link">
+    🔐 OPEN ADMIN DASHBOARD
   </a>
 </section>
 <footer>
@@ -330,12 +347,13 @@ let previewUrl = null;
 function price() {
   const pages = Math.max(1,Math.min(500,Number($("pages").value)||1));
   const copies = Math.max(1,Math.min(100,Number($("copies").value)||1));
- const rate = 5;
-
-  $("total").textContent = "₹" + (pages * copies * rate).toFixed(2);
+  const rate = 5;
+  const sides = $("sides") ? $("sides").value : "simplex";
+  const billableSheets = sides === "duplexlong" ? Math.ceil(pages / 2) : pages;
+  $("total").textContent = "₹" + (billableSheets * copies * rate).toFixed(2);
 }
 
-["pages","copies","color"].forEach(id => {
+["pages","copies","color","sides"].forEach(id => {
   $(id).addEventListener("input",price);
 });
 
@@ -589,27 +607,26 @@ sides:$("sides").value,
 
       handler:function(paymentResponse) {
 
-  const confirmationUrl =
-    "confirmation.html?orderId=" +
-    encodeURIComponent(order.orderId) +
-    "&paymentId=" +
-    encodeURIComponent(paymentResponse.razorpay_payment_id || "");
+    const confirmationUrl =
+      "https://tirupatiqrseprint.netlify.app/confirmation.html?orderId=" +
+      encodeURIComponent(order.orderId) +
+      "&paymentId=" +
+      encodeURIComponent(paymentResponse.razorpay_payment_id || "");
 
-  window.location.href = confirmationUrl;
+    window.location.assign(confirmationUrl);
+  },
 
-},
+  modal: {
+    ondismiss: function() {
 
-      modal:{
-        ondismiss:function() {
+      status.textContent =
+        "पेमेंट विंडो बंद झाली. पेमेंट पूर्ण झाले नसल्यास ऑर्डर प्रिंट केली जाणार नाही.";
 
-          status.textContent =
-            "पेमेंट विंडो बंद झाली. पेमेंट पूर्ण झाले नसल्यास ऑर्डर प्रिंट केली जाणार नाही.";
-
-          paymentInProgress = false;
-          btn.disabled = false;
-        }
-      }
-    };
+      paymentInProgress = false;
+      btn.disabled = false;
+    }
+  }
+};
 
     const checkout = new Razorpay(options);
 
